@@ -6,7 +6,7 @@ Mở [Google Colab](https://colab.research.google.com/), chọn **File → Uploa
 
 | Tệp | Dùng để làm gì |
 |---|---|
-| `01_Thu_thap_va_lam_sach_Seoul_Bike.ipynb` | Xem các bước, bảng kiểm, hai biểu đồ và xuất lại dữ liệu |
+| `01_Thu_thap_va_lam_sach_Seoul_Bike.ipynb` | Xem các bước, bảng kiểm, biểu đồ giờ đóng cửa và xuất lại dữ liệu |
 | `data/raw/SeoulBikeData.csv` | Đối chiếu với bản CSV nguyên gốc của UCI, mã chữ Latin-1 |
 | `data/clean/seoul_bike_hourly.csv` | **Tệp bàn giao cho người 2**, mã chữ UTF-8 |
 
