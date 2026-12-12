@@ -2,7 +2,7 @@
 
 Đề tài 4 của học phần **Phân tích dữ liệu lớn**. Khi một giờ vừa kết thúc, nhóm dùng số lượt thuê vừa ghi nhận và thông tin lịch để dự báo tổng lượt thuê của toàn Seoul trong giờ mở cửa kế tiếp.
 
-**Bản dùng để nộp và thuyết trình** · [Colab chung của nhóm](https://colab.research.google.com/drive/1Oen9rVpU_5zpIxodlHlfYXtl5-mUY0cj) · [Tải báo cáo PDF (22 trang)](https://raw.githubusercontent.com/dovantohhieu/seoul_bike/main/Bao_cao_Seoul_Bike.pdf) · [PowerPoint (18 slide)](Slide_Seoul_Bike.pptx)
+**Bản dùng để nộp và thuyết trình** · [Colab chung của nhóm](https://colab.research.google.com/drive/1Oen9rVpU_5zpIxodlHlfYXtl5-mUY0cj) · [Đọc báo cáo trên GitHub](Bao_cao_Seoul_Bike.md) · [Tải báo cáo PDF (22 trang)](https://raw.githubusercontent.com/dovantohhieu/seoul_bike/main/Bao_cao_Seoul_Bike.pdf) · [PowerPoint (18 slide)](Slide_Seoul_Bike.pptx)
 
 ## Đọc báo cáo và tìm phần của từng người
 
