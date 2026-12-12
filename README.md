@@ -1,67 +1,48 @@
-# Seoul Bike · Dự báo lượt thuê trong giờ tiếp theo
+# Seoul Bike · Dự báo nhu cầu thuê xe đạp công cộng theo giờ
 
-Đề tài 4 của học phần Phân tích dữ liệu lớn. Mỗi khi một giờ kết thúc, nhóm dùng thông tin vừa ghi nhận để dự báo lượt thuê trong giờ kế tiếp **nếu hệ thống hoạt động**. Trên 648 giờ mở cửa của tháng 11/2018, cây hồi quy sai trung bình **123,1 lượt/giờ**, so với **238,6** của cách lấy cùng giờ hôm trước.
+Đề tài 4 của học phần **Phân tích dữ liệu lớn**. Khi một giờ vừa kết thúc, nhóm dùng số lượt thuê vừa ghi nhận và thông tin lịch để dự báo tổng lượt thuê của toàn Seoul trong giờ mở cửa kế tiếp.
 
-[Notebook đầy đủ](Seoul_Bike.ipynb) · [Mở trên Colab](https://colab.research.google.com/drive/1Oen9rVpU_5zpIxodlHlfYXtl5-mUY0cj) · [Báo cáo PDF](Bao_cao_Seoul_Bike.pdf) · [Slide thuyết trình](Slide_Seoul_Bike.pptx)
+**Bản dùng để nộp và thuyết trình** · [Colab chung của nhóm](https://colab.research.google.com/drive/1Oen9rVpU_5zpIxodlHlfYXtl5-mUY0cj) · [Báo cáo PDF (22 trang)](Bao_cao_Seoul_Bike.pdf) · [PowerPoint (18 slide)](Slide_Seoul_Bike.pptx)
 
-## Chạy bài
+## Đọc báo cáo và tìm phần của từng người
 
-1. Mở notebook trên Colab và chọn **Thời gian chạy → Chạy tất cả**. Chọn CPU. Kết quả của lần chạy tham chiếu đã lưu sẵn để có thể xem ngay.
-2. Nếu tài khoản Google của bạn chưa được cấp quyền mở bản Drive, tải **Seoul_Bike.ipynb** từ GitHub hoặc giải nén gói dự án. Mở [Colab](https://colab.research.google.com/), chọn **Tệp → Tải sổ tay lên** rồi chọn notebook. Không phải tải CSV riêng khi có Internet.
-3. Mở **Mục lục** bên trái để chuyển đến đúng người. Phần 2 khởi động Spark. Cuối phần 4, các bảng kết quả nằm trong thư mục **ket_qua/**.
+**Chương 1 – Cơ sở lý thuyết** nằm ở trang 4–6. Chương này giải thích dự báo trước một giờ, đặc trưng trễ, cây hồi quy và cách đọc sai số. **Chương 2 – Thực hiện bài tập lớn** nằm ở trang 7–21. Mục lục ở trang 2 có liên kết đến từng mục. Trang 22 là kết luận và tài liệu tham khảo.
 
-Chạy bằng Jupyter trên máy riêng: mở notebook từ thư mục dự án, dùng Python 3.10+ (bản thử dùng 3.12), Java 17 trở lên, pandas, NumPy, matplotlib và PySpark 4.0.1. Ô thiết lập tự cài PySpark nếu thiếu. Bản ZIP kèm sẵn CSV gốc để có thể đọc ngoại tuyến khi đã cài đủ thư viện.
+| Người | Công việc | Mục Colab | Mục báo cáo | Trang PDF | Slide |
+|---|---|---|---|---|---|
+| 1 | Tải dữ liệu UCI, kiểm tra lịch giờ, xử lý trạng thái đóng cửa và xuất bảng sạch | 1.1–1.3 | 2.1 | 7–9 | 3–4 |
+| 2 | Phân tích nhịp thuê theo giờ và loại ngày, tạo đặc trưng, đo thời gian Pandas và Spark | 2.1–2.3 | 2.2 | 10–13 | 5–9 |
+| 3 | Xây dựng mốc cùng giờ hôm trước và cây hồi quy, giải thích ví dụ dự báo tháng 8 | 3.1–3.2 | 2.3 | 14–16 | 10–13 |
+| 4 | Kiểm định theo tháng, so sánh sai số và phân tích các giờ khó dự báo | 4.1–4.2 | 2.4 | 17–21 | 14–18 |
 
-## Bốn phần nằm ở đâu?
+## Chạy trên Colab
 
-| Người | Nội dung, đầu ra | Mục notebook | Trang PDF | Slide |
-|---|---|---|---|---|
-| **1** | Tải UCI, kiểm tra đủ giờ, phân biệt đóng/mở, xuất CSV sạch. Giải thích ngày 06/10 bằng biểu đồ. | **1.1–1.3** | **1–5** | **1–4** |
-| **2** | So sánh nhu cầu theo giờ và nhóm ngày, tạo 5 đầu vào, đo tốc độ Pandas–Spark. | **2.1–2.3** | **6–9** | **5–9** |
-| **3** | Xây dựng mốc cùng giờ hôm trước và cây hồi quy Spark ML. Chạy ví dụ đầu tiên. | **3.1–3.2** | **10–11** | **10–13** |
-| **4** | Kiểm định tháng 8–10, chấm tập cuối tháng 11, giải thích sai số và tuần minh họa. | **4.1–4.2** | **12–16** | **14–18** |
+1. Mở [Colab chung của nhóm](https://colab.research.google.com/drive/1Oen9rVpU_5zpIxodlHlfYXtl5-mUY0cj) và chọn môi trường **CPU**. Có thể xem ngay các bảng và biểu đồ đã lưu.
+2. Để chạy lại, chọn **Thời gian chạy → Chạy tất cả**. Notebook tự tải CSV từ UCI khi chưa có dữ liệu gốc. Ô đo hiệu năng ở mục 2.3 tạo tối đa 87,6 triệu dòng thử tải và cần nhiều bộ nhớ nhất.
+3. Mở mục **4.1** để xem bảng sai số theo tháng hoặc mục **4.2** để xem biểu đồ thực tế và dự báo trong tuần cuối tháng 11. Sau khi chạy, thư mục `ket_qua/` của phiên Colab chứa `danh_gia.csv` (điểm bốn kỳ), `du_bao_thang_11.csv` (648 dự báo theo giờ) và `hieu_nang.csv` (thời gian xử lý).
 
-## Dữ liệu và cách dự báo
+**Phiên bản dữ liệu kết quả.** Báo cáo, slide và các số dưới đây dùng **Colab chung**. [Notebook lưu trong kho](Seoul_Bike.ipynb) và [các CSV kết quả lưu trong kho](ket_qua/) thuộc lần chạy trước, khi cây dùng 5 đặc trưng. Để tái hiện kết quả của bản nộp, dùng liên kết Colab ở trên.
 
-- Một năm từ **01/12/2017 đến 30/11/2018**, theo giờ Seoul. Có **8.760 mốc giờ duy nhất**, không thiếu giờ. Bảng gốc có 14 cột, bảng sạch có 15 cột.
-- Giữ 295 giờ đóng cửa để chuỗi liên tục. Khi chấm dự báo, dùng giờ mở có đủ lịch sử. Còn **8.441 giờ** sau khi bỏ 24 giờ đầu chưa có số liệu cùng giờ hôm trước.
-- Đầu vào ở giờ t gồm giờ trong ngày, cuối tuần, ngày lễ, lượt thuê giờ t−1 và giờ t−24. Ví dụ dự báo 18h dùng lượt lúc 17h vừa kết thúc. Mô hình không dùng thời tiết thực đo của giờ tương lai.
-- Mốc so sánh lấy số lượt của cùng giờ hôm trước. Cây hồi quy dùng **Spark ML Pipeline**, độ sâu tối đa 6, ít nhất 20 mẫu ở mỗi nút con, seed 42. Cây cố định trong từng kỳ đánh giá, giá trị lịch sử được cập nhật sau mỗi giờ.
-- Nhóm lần lượt học từ các tháng trước để kiểm định tháng 8, 9, 10; dùng toàn bộ các giờ hợp lệ đến hết tháng 10 để học và kiểm tra lần cuối trên tháng 11. Các hàng dữ liệu giữ nguyên thứ tự thời gian.
+## Dữ liệu và mô hình
 
-## Kết quả để đối chiếu
+- **Dữ liệu** gồm 8.760 giờ từ 01/12/2017 đến 30/11/2018. Bảng gốc có 14 cột, bảng sạch có 15 cột. Nhóm giữ cả 295 giờ đóng cửa để tính đúng độ trễ theo đồng hồ. [CSV gốc](data/raw/SeoulBikeData.csv) · [CSV sạch](data/clean/seoul_bike_hourly.csv)
+- **Đầu vào của cây** gồm giờ trong ngày (`hour`), cờ cuối tuần (`weekend`), cờ ngày lễ (`is_holiday`) và số lượt giờ trước (`lag_1`). Trong 8.465 giờ mở cửa, có 8.464 giờ đủ bốn đầu vào.
+- **Hai cách dự báo** gồm mốc lấy số lượt cùng giờ hôm trước (`lag_24`) và cây hồi quy Spark ML. Cây có độ sâu tối đa 6, mỗi nút con có ít nhất 20 mẫu, seed 42. Bốn cột cây sử dụng được xác định bởi danh sách `features` ở mục 2.2 của Colab.
 
-**Tập thử tháng 11/2018** · 7.793 giờ học, 648 giờ chấm. MAE và RMSE có đơn vị lượt/giờ. MAPE chỉ tính khi số thực dương.
+## Kết quả chính
 
-| Phương pháp | MAE | RMSE | MAPE |
-|---|---|---|---|
-| Cùng giờ hôm trước | 238,6 | 409,0 | 145,0% |
-| Cây hồi quy | 123,1 | 170,7 | 25,0% |
+Nhóm lần lượt kiểm định trên tháng 8, 9 và 10/2018. Ở lần kiểm tra cuối, mô hình học từ **7.816 giờ trước tháng 11** rồi dự báo trên **648 giờ mở cửa tháng 11**. Cả hai phương pháp được chấm trên cùng các giờ.
 
-MAE giảm **48,4%** so với mốc. 19h có MAE lớn nhất của cây trong tháng thử. Dữ liệu là tổng lượt toàn thành phố nên chưa đủ để quyết định điều xe tới từng trạm.
+| Phương pháp | MAE (lượt/giờ) | RMSE (lượt/giờ) | MAPE |
+|---|---:|---:|---:|
+| Cùng giờ hôm trước | 238,62 | 408,99 | 145,01% |
+| Cây hồi quy | 122,06 | 177,39 | 24,58% |
 
-**Phép đo hiệu năng** · Hai công cụ nhóm theo giờ và tính cùng 24 giá trị trung bình. Bản 876.000 dòng chỉ dùng đo tốc độ. Bảng là trung vị ba lần sau một lần làm nóng, không tính khởi động Spark, đọc CSV, tạo bản lặp và nạp bộ nhớ. Đã đối chiếu kết quả của hai công cụ.
+Cây giảm **48,8% MAE** so với mốc hôm trước. Trong tháng 11, **19h** là khung giờ có MAE cao nhất của cây, khoảng 327,9 lượt/giờ.
 
-| Số dòng | Pandas (ms) | Spark (ms) |
-|---|---|---|
-| 8.760 | 0,64 | 280,42 |
-| 876.000 | 11,70 | 220,95 |
-
-Lần đo tham chiếu dùng Pandas 2.2.3 và Spark 4.0.1 trên một máy, chế độ local[2]. Pandas nhanh hơn ở hai quy mô đã thử. Con số thời gian sẽ thay đổi theo môi trường.
-
-## Các tệp bàn giao
-
-| Tệp | Nội dung |
-|---|---|
-| [Seoul_Bike.ipynb](Seoul_Bike.ipynb) | Một notebook cho cả bốn người, có code, biểu đồ, kết quả và hướng dẫn đọc |
-| [Báo cáo](Bao_cao_Seoul_Bike.pdf), [slide](Slide_Seoul_Bike.pptx) | 16 trang báo cáo theo 7 mục và 18 slide kèm ghi chú người nói |
-| [Dữ liệu gốc](data/raw/SeoulBikeData.csv) | CSV UCI, mã chữ Latin-1 |
-| [Dữ liệu sạch](data/clean/seoul_bike_hourly.csv) | Một dòng mỗi giờ, mã chữ UTF-8 |
-| [Thời gian đo](ket_qua/hieu_nang.csv) | Thời gian Pandas và Spark tính bằng mili giây |
-| [Điểm từng kỳ](ket_qua/danh_gia.csv) | Số giờ học/chấm và ba chỉ số của mỗi phương pháp |
-| [Dự báo tháng 11](ket_qua/du_bao_thang_11.csv) | Từng giờ, số thực, mốc hôm trước, dự báo cây |
+Ở thí nghiệm hiệu năng, hai công cụ cùng tính lượt thuê trung bình theo 24 giờ trong ngày. Nhóm đo ở **10 quy mô**, chạy làm nóng một lần rồi lấy trung vị của **5 lần đo**. Tại mức 87,6 triệu dòng nhân bản, lần chạy lưu trong Colab ghi nhận **1,89 giây với Pandas** và **4,00 giây với Spark** trên một máy dùng hai luồng Spark. Thời gian thay đổi theo môi trường chạy.
 
 ## Nguồn
 
-- Easwaramoorthy, S. (2020). *Seoul Bike Sharing Demand*. UCI Machine Learning Repository. [Dữ liệu](https://archive.ics.uci.edu/dataset/560/seoul+bike+sharing+demand) · [DOI](https://doi.org/10.24432/C5F62R) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Bảng sạch chuẩn hóa thời gian, tên cột, trạng thái, ngày lễ và thêm cờ độ ẩm.
-- Apache Spark 4.0.1. [ML Pipelines](https://spark.apache.org/docs/4.0.1/ml-pipeline.html) · [Decision Tree Regression](https://spark.apache.org/docs/4.0.1/ml-classification-regression.html#decision-tree-regression).
+- Easwaramoorthy, S. (2020). *Seoul Bike Sharing Demand*. UCI Machine Learning Repository. [DOI](https://doi.org/10.24432/C5F62R) · [Giấy phép CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Apache Spark. [ML Pipelines](https://spark.apache.org/docs/4.0.5/ml-pipeline.html) · [Decision tree regression](https://spark.apache.org/docs/4.0.5/ml-classification-regression.html#decision-tree-regression)
