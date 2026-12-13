@@ -2,18 +2,20 @@
 
 Đề tài 4 của học phần **Phân tích dữ liệu lớn**. Khi một giờ vừa kết thúc, nhóm dùng số lượt thuê vừa ghi nhận và thông tin lịch để dự báo tổng lượt thuê của toàn Seoul trong giờ mở cửa kế tiếp.
 
-**Bản dùng để nộp và thuyết trình** · [Colab chung của nhóm](https://colab.research.google.com/drive/1Oen9rVpU_5zpIxodlHlfYXtl5-mUY0cj) · [Đọc báo cáo trên GitHub](Bao_cao_Seoul_Bike.md) · [Tải báo cáo PDF (22 trang)](https://raw.githubusercontent.com/dovantohhieu/seoul_bike/main/Bao_cao_Seoul_Bike.pdf) · [PowerPoint (18 slide)](Slide_Seoul_Bike.pptx)
+**Bản dùng để nộp và thuyết trình** · [Colab chung của nhóm](https://colab.research.google.com/drive/1Oen9rVpU_5zpIxodlHlfYXtl5-mUY0cj) · [Đọc báo cáo trên GitHub](Bao_cao_Seoul_Bike.md) · [Tải báo cáo PDF (20 trang)](https://raw.githubusercontent.com/dovantohhieu/seoul_bike/main/Bao_cao_Seoul_Bike.pdf) · [PowerPoint (18 slide)](Slide_Seoul_Bike.pptx)
 
 ## Đọc báo cáo và tìm phần của từng người
 
-**Chương 1 – Cơ sở lý thuyết** nằm ở trang 4–6. Chương này giải thích dự báo trước một giờ, đặc trưng trễ, cây hồi quy và cách đọc sai số. **Chương 2 – Thực hiện bài tập lớn** nằm ở trang 7–21. Mục lục ở trang 2 có liên kết đến từng mục. Trang 22 là kết luận và tài liệu tham khảo.
+PDF có 20 trang tính cả bìa. Mục lục mang số in **1** và nằm ở trang thứ **2** của tệp. Theo số in ở chân trang, **Mở đầu** ở trang 2, **Chương 1** ở trang 3–5, **Chương 2** ở trang 6–18, **Kết luận và tài liệu tham khảo** ở trang 19.
 
-| Người | Công việc | Mục Colab | Mục báo cáo | Trang PDF | Slide |
-|---|---|---|---|---|---|
-| 1 | Tải dữ liệu UCI, kiểm tra lịch giờ, xử lý trạng thái đóng cửa và xuất bảng sạch | 1.1–1.3 | 2.1 | 7–9 | 3–4 |
-| 2 | Phân tích nhịp thuê theo giờ và loại ngày, tạo đặc trưng, đo thời gian Pandas và Spark | 2.1–2.3 | 2.2 | 10–13 | 5–9 |
-| 3 | Xây dựng mốc cùng giờ hôm trước và cây hồi quy, giải thích ví dụ dự báo tháng 8 | 3.1–3.2 | 2.3 | 14–16 | 10–13 |
-| 4 | Kiểm định theo tháng, so sánh sai số và phân tích các giờ khó dự báo | 4.1–4.2 | 2.4 | 17–21 | 14–18 |
+| Thành viên | Phần trong báo cáo | Mục Colab | Trang in | Trang trong tệp PDF | Slide |
+|---|---|---|---:|---:|---:|
+| 1. Đỗ Văn Tô Hiệu | [2.1. Thu thập và làm sạch dữ liệu](Bao_cao_Seoul_Bike.md#s21) | 1.1–1.3 | 6–8 | 7–9 | 3–4 |
+| 2. Nguyễn Anh Tú | [2.2. Khảo sát, tạo đặc trưng và đo hiệu năng](Bao_cao_Seoul_Bike.md#s22) | 2.1–2.3 | 8–12 | 9–13 | 5–9 |
+| 3. Nguyễn Lâm Kha | [2.3. Xây dựng mốc cùng giờ hôm trước và cây hồi quy](Bao_cao_Seoul_Bike.md#s23) | 3.1–3.2 | 12–14 | 13–15 | 10–13 |
+| 4. Hồ Huy Tiến | [2.4. Kiểm định theo thời gian và đánh giá dự báo](Bao_cao_Seoul_Bike.md#s24) | 4.1–4.2 | 14–18 | 15–19 | 14–18 |
+
+Trang in 8, 12 và 14 là các trang chuyển tiếp, mỗi trang có nội dung của hai phần liền nhau.
 
 ## Chạy trên Colab
 

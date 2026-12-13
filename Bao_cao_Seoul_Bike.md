@@ -1,21 +1,64 @@
 # Dự báo nhu cầu thuê xe đạp công cộng tại Seoul
 
-Đại học Công nghiệp Hà Nội · Học phần Phân tích dữ liệu lớn  
+Đại học Công nghiệp Hà Nội, Trường Công nghệ Thông tin và Truyền thông
+
+Học phần Phân tích dữ liệu lớn.
 Báo cáo bài tập lớn · Đề tài số 4 · Hà Nội, tháng 12 năm 2026
 
-[Tải bản PDF 22 trang](https://raw.githubusercontent.com/dovantohhieu/seoul_bike/main/Bao_cao_Seoul_Bike.pdf) · [Mở notebook Colab](https://colab.research.google.com/drive/1Oen9rVpU_5zpIxodlHlfYXtl5-mUY0cj)
+[Tải bản PDF 20 trang](https://raw.githubusercontent.com/dovantohhieu/seoul_bike/main/Bao_cao_Seoul_Bike.pdf) · [Mở notebook Colab](https://colab.research.google.com/drive/1Oen9rVpU_5zpIxodlHlfYXtl5-mUY0cj)
+
+## Tìm phần của từng thành viên
+
+PDF có 20 trang tính cả bìa. Mục lục mang số in **1** và nằm ở trang thứ **2** của tệp.
+
+| Thành viên | Phần trong báo cáo | Mục Colab | Trang in | Trang trong tệp PDF | Slide |
+|---|---|---|---:|---:|---:|
+| 1. Đỗ Văn Tô Hiệu | [2.1. Thu thập và làm sạch dữ liệu](#s21) | 1.1–1.3 | 6–8 | 7–9 | 3–4 |
+| 2. Nguyễn Anh Tú | [2.2. Khảo sát, tạo đặc trưng và đo hiệu năng](#s22) | 2.1–2.3 | 8–12 | 9–13 | 5–9 |
+| 3. Nguyễn Lâm Kha | [2.3. Xây dựng mốc cùng giờ hôm trước và cây hồi quy](#s23) | 3.1–3.2 | 12–14 | 13–15 | 10–13 |
+| 4. Hồ Huy Tiến | [2.4. Kiểm định theo thời gian và đánh giá dự báo](#s24) | 4.1–4.2 | 14–18 | 15–19 | 14–18 |
+
+Trang in 8, 12 và 14 là các trang chuyển tiếp, mỗi trang có nội dung của hai phần liền nhau.
 
 ## Mục lục
 
-- [Mở đầu](#intro)
-- [Chương 1. Cơ sở lý thuyết](#part1)
-- [Chương 2. Thực hiện bài tập lớn trên dữ liệu Seoul Bike](#part2)
-  - [2.1. Thu thập và làm sạch dữ liệu](#s21)
-  - [2.2. Khảo sát, tạo đặc trưng và đo hiệu năng](#s22)
-  - [2.3. Xây dựng hai cách dự báo](#s23)
-  - [2.4. Kiểm định và đánh giá kết quả](#s24)
-- [Kết luận](#end)
-- [Tài liệu tham khảo](#refs)
+<details>
+<summary>Xem 30 mục và số trang tương ứng trong bản in</summary>
+
+| Mục trong báo cáo | Trang in |
+|---|---:|
+| [Mở đầu](#intro) | 2 |
+| [Chương 1. Cơ sở lý thuyết](#part1) | 3 |
+| [1.1. Dự báo một bước theo giờ](#s11) | 3 |
+| [1.2. Dữ liệu sạch và đặc trưng trễ](#s12) | 3 |
+| [1.3. Mốc cùng giờ hôm trước và cây hồi quy](#s13) | 3 |
+| [1.4. Vai trò của Pandas và Spark](#s14) | 4 |
+| [1.5. Kiểm định theo thời gian](#s15) | 4 |
+| [1.6. Ý nghĩa của MAE, RMSE, MAPE và bias](#s16) | 4 |
+| [Chương 2. Thực hiện bài tập lớn trên dữ liệu Seoul Bike](#part2) | 6 |
+| [2.1. Thu thập và làm sạch dữ liệu](#s21) | 6 |
+| [2.1.1. Thu thập dữ liệu và đọc bảng gốc](#raw) | 6 |
+| [2.1.2. Chuẩn hóa và đối chiếu lịch giờ](#audit) | 6 |
+| [2.1.3. Giữ giờ đóng cửa và xuất bảng sạch](#clean) | 7 |
+| [2.2. Khảo sát, tạo đặc trưng và đo hiệu năng](#s22) | 8 |
+| [2.2.1. Nhịp thuê xe theo thứ và giờ](#eda) | 8 |
+| [2.2.2. So sánh bốn loại ngày](#hol) | 9 |
+| [2.2.3. Tạo đầu vào cho giờ cần dự báo](#feat) | 10 |
+| [2.2.4. So sánh thời gian tính trung bình theo giờ](#perf) | 11 |
+| [2.3. Xây dựng hai cách dự báo](#s23) | 12 |
+| [2.3.1. Thiết lập mốc và cây hồi quy](#pipeline) | 12 |
+| [2.3.2. Theo một dự báo qua các nhánh của cây](#treepath) | 13 |
+| [2.3.3. Huấn luyện và dự báo tháng 8](#handoff) | 14 |
+| [2.4. Kiểm định và đánh giá kết quả](#s24) | 14 |
+| [2.4.1. Chia tập theo tháng](#split) | 14 |
+| [2.4.2. So sánh sai số qua bốn kỳ](#metrics) | 15 |
+| [2.4.3. Diễn biến dự báo trong tuần cuối tháng 11](#week) | 16 |
+| [2.4.4. Những giờ còn khó dự báo](#errors) | 17 |
+| [2.4.5. Đối chiếu giờ có sai số cây lớn nhất](#case) | 17 |
+| [Kết luận](#end) | 19 |
+| [Tài liệu tham khảo](#refs) | 19 |
+
+</details>
 
 <a name="intro"></a>
 
@@ -30,19 +73,6 @@ Một hệ thống xe đạp công cộng có thể ghi nhận số lượt thu�
 Nhóm nghiên cứu số lượt thuê theo giờ của toàn hệ thống xe đạp công cộng Seoul. Mỗi dự báo ứng với một giờ hệ thống có phục vụ. Bộ dữ liệu UCI cung cấp một năm quan sát cùng thông tin lịch, thời tiết và tình trạng vận hành [1]. Số lượt ghi nhận phản ánh lượng thuê đã thực hiện, còn nhu cầu chưa được đáp ứng khi hết xe hoặc đóng cửa không được quan sát.
 
 Đề tài tập trung vào ba câu hỏi. Thứ nhất, các ngày trong tuần khác nhau như thế nào về nhịp thuê xe? Thứ hai, cây hồi quy có dự báo sát hơn cách lấy số lượt cùng giờ hôm trước hay không? Thứ ba, khi cùng tính trung bình theo giờ trên dữ liệu tăng dần về kích thước, thời gian xử lý của Pandas và Spark thay đổi ra sao?
-
-### Bố cục và phân công thực hiện
-
-Chương 1 giới thiệu các kiến thức cần để hiểu cách làm và cách đọc kết quả. Chương 2 trình bày quá trình thực hiện trên Google Colab [5]. Các tài liệu của nhóm được lưu tại kho dự án [6]. Bốn mục thực hành tương ứng với bốn công việc nhóm đã chia.
-
-**Bảng phân công và vị trí trình bày**
-
-| Thành viên | Công việc chính | Trang PDF | Slide |
-| --- | --- | --- | --- |
-| Người 1 | Thu thập, kiểm tra và xuất bảng sạch | 7–9 | 3–4 |
-| Người 2 | Khảo sát, tạo đặc trưng, đo hiệu năng | 10–13 | 5–9 |
-| Người 3 | Xây dựng hai cách dự báo | 14–16 | 10–13 |
-| Người 4 | Kiểm định và phân tích sai số | 17–21 | 14–18 |
 
 <a name="part1"></a>
 
@@ -288,6 +318,8 @@ Bước tạo đặc trưng giữ cả hai cột trễ trong bảng cho các m�
 
 Hai công cụ cùng chia dữ liệu thành 24 nhóm theo giờ trong ngày rồi tính trung bình số lượt mỗi nhóm. Nhóm nhân bản dữ liệu để tạo 10 quy mô, nạp sẵn dữ liệu vào bộ nhớ đệm của Spark, chạy làm nóng một lần rồi lấy trung vị của năm lần đo. Spark chạy cục bộ với hai luồng.
 
+Các số liệu trong bảng được đối chiếu với đầu ra bench đã lưu trong notebook. Cả hai công cụ cùng thực hiện phép nhóm theo 24 giờ. Thời gian được lấy bằng trung vị của năm lượt đo sau một lượt làm nóng.
+
 **Bảng 2.7. Thời gian trung vị của lần chạy notebook trên CPU**
 
 | Số dòng | Pandas (ms) | Spark (ms) | Spark / Pandas |
@@ -340,9 +372,7 @@ Mốc dùng 901 lượt đã ghi lúc 0h ngày 31/07, vì vậy trả về 901 n
 | 3 | is_holiday | 0 | Lịch ghi nhận ngày ngoài lễ. |
 | 4 | lag_1 | 1.097 | Lượt thuê ở giờ 23h vừa kết thúc. |
 
-Giờ cần đoán về sau ghi nhận 875 lượt. Con số này được giữ ở cột actual để đánh giá. Cả 901 của mốc và bốn giá trị của cây đều lấy được trước khi biết 875. Trang kế tiếp theo đúng bộ bốn giá trị này qua cây đã học để giải thích kết quả.
-
-<a name="treepath"></a>
+Giờ cần đoán về sau ghi nhận 875 lượt. Con số này được giữ ở cột actual để đánh giá. Cả 901 của mốc và bốn giá trị của cây đều lấy được trước khi biết 875. Mục 2.3.2 theo đúng bộ bốn giá trị này qua cây đã học để giải thích kết quả.
 
 **Đối chiếu mô hình trên 744 giờ mở cửa tháng 8**
 
@@ -355,6 +385,8 @@ Giờ cần đoán về sau ghi nhận 875 lượt. Con số này được giữ
 | Random Forest (20 cây, sâu 6) | 133,54 | 205,24 |
 
 Tháng 8, cây sâu 8 có MAE thấp nhất (116,46 lượt/giờ). Nhóm dùng cây sâu 6 (139,54 lượt/giờ) để dễ theo dõi các nhánh và giải thích dự báo. Tháng 11 dành cho lần kiểm tra cuối. [Bảng kết quả](ket_qua/so_sanh_mo_hinh_p3.csv)
+
+<a name="treepath"></a>
 
 #### 2.3.2. Theo một dự báo qua các nhánh của cây
 
@@ -398,6 +430,8 @@ Hàm forecast(start, end) huấn luyện bằng những dòng có timestamp trư
 *Trích năm dòng đầu của bảng august. Dự báo cây được làm tròn đến một chữ số thập phân.* · [Mở ô Colab](https://colab.research.google.com/drive/1Oen9rVpU_5zpIxodlHlfYXtl5-mUY0cj#scrollTo=0cc2c5ef)
 
 Ở 0h, thực tế là 875 lượt. Mốc dự báo 901 nên thừa 26 lượt. Cây dự báo khoảng 810,6 nên thiếu khoảng 64,4 lượt. Ở riêng giờ này mốc gần thực tế hơn. Ở 1h, số 875 vừa quan sát lúc 0h trở thành lag_1. Mốc lấy 695 lượt từ 1h hôm trước, còn cây dùng đầu vào mới để trả 691,9 lượt. Nhóm cập nhật thông tin đầu vào mỗi giờ, còn mô hình học từ 5.783 giờ vẫn giữ cố định suốt tháng 8.
+
+**Mức độ quan trọng của bốn đầu vào trong cây học trước tháng 8**
 
 ![Mức độ quan trọng của bốn đầu vào trong cây học trước tháng 8](ket_qua/do_quan_trong_dac_trung.png)
 
