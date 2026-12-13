@@ -222,9 +222,9 @@ Người 1 bàn giao tệp data/clean/seoul_bike_hourly.csv gồm 8.760 dòng v�
 
 Nhóm khảo sát 5.784 giờ mở cửa trước ngày 01/08/2018. Tại mỗi giờ trong ngày, nhóm lấy trung bình số lượt của những ngày cùng thứ. Chẳng hạn, lúc 8h có 197.380 lượt trên 171 ngày trong tuần, tương ứng 1.154,27 lượt/giờ. Cùng khung giờ ấy, 25.518 lượt trên 70 ngày cuối tuần cho trung bình 364,54 lượt/giờ. Cách giới hạn thời gian này giữ các tháng kiểm định và kiểm tra ở ngoài giai đoạn khảo sát.
 
-![Hình 2.2. Trung bình lượt thuê theo từng thứ. Mỗi ô có thang đứng riêng. So sánh hình dạng các đỉnh trong từng ô.](docs/hinh-bao-cao/02-cac-thu-trong-tuan.png)
+![Hình 2.2. Lượt thuê trung bình theo thứ. Các ô dùng chung thang trục tung để so sánh độ cao của các đỉnh.](docs/hinh-bao-cao/02-cac-thu-trong-tuan.png)
 
-*Hình 2.2. Trung bình lượt thuê theo từng thứ. Mỗi ô có thang đứng riêng. So sánh hình dạng các đỉnh trong từng ô.* · [Mở ô Colab](https://colab.research.google.com/drive/1Oen9rVpU_5zpIxodlHlfYXtl5-mUY0cj#scrollTo=NFWMwREZFQll)
+*Hình 2.2. Lượt thuê trung bình theo thứ. Các ô dùng chung thang trục tung để so sánh độ cao của các đỉnh.* · [Mở ô Colab](https://colab.research.google.com/drive/1Oen9rVpU_5zpIxodlHlfYXtl5-mUY0cj#scrollTo=NFWMwREZFQll)
 
 ![Hình 2.3. Ngày thường và cuối tuần trên cùng thang đo, đơn vị lượt thuê trung bình mỗi giờ.](docs/hinh-bao-cao/03-ngay-thuong-cuoi-tuan.png)
 
@@ -238,9 +238,9 @@ Ngày thường có hai đỉnh, khoảng 1.154 lượt/giờ lúc 8h và 1.536 
 
 Để xem ngày lễ khác ngày thông thường ra sao trong mẫu, nhóm kết hợp hai cờ cuối tuần và ngày lễ. Hình 2.4 thể hiện nhịp trong từng nhóm. Hình 2.5 đặt cả bốn đường lên cùng trục để so sánh số lượt.
 
-![Hình 2.4. Lượt thuê trung bình ở từng giờ của bốn loại ngày. Trục đứng được điều chỉnh riêng cho từng ô.](docs/hinh-bao-cao/04-bon-loai-ngay.png)
+![Hình 2.4. Lượt thuê trung bình theo giờ của bốn loại ngày. Cả bốn ô dùng chung thang trục tung.](docs/hinh-bao-cao/04-bon-loai-ngay.png)
 
-*Hình 2.4. Lượt thuê trung bình ở từng giờ của bốn loại ngày. Trục đứng được điều chỉnh riêng cho từng ô.* · [Mở ô Colab](https://colab.research.google.com/drive/1Oen9rVpU_5zpIxodlHlfYXtl5-mUY0cj#scrollTo=3FnM0fTXBQh-)
+*Hình 2.4. Lượt thuê trung bình theo giờ của bốn loại ngày. Cả bốn ô dùng chung thang trục tung.* · [Mở ô Colab](https://colab.research.google.com/drive/1Oen9rVpU_5zpIxodlHlfYXtl5-mUY0cj#scrollTo=3FnM0fTXBQh-)
 
 ![Hình 2.5. Bốn loại ngày trên cùng thang đo. Tại 18h, ngày thường ngoài lễ có khoảng 1.584 lượt/giờ, ngày lễ cuối tuần khoảng 189.](docs/hinh-bao-cao/05-so-sanh-loai-ngay.png)
 
@@ -288,30 +288,30 @@ Bước tạo đặc trưng giữ cả hai cột trễ trong bảng cho các m�
 
 Hai công cụ cùng chia dữ liệu thành 24 nhóm theo giờ trong ngày rồi tính trung bình số lượt mỗi nhóm. Nhóm nhân bản dữ liệu để tạo 10 quy mô, nạp sẵn dữ liệu vào bộ nhớ đệm của Spark, chạy làm nóng một lần rồi lấy trung vị của năm lần đo. Spark chạy cục bộ với hai luồng.
 
-**Bảng 2.7. Thời gian trung vị trong lần đo lưu trên Colab**
+**Bảng 2.7. Thời gian trung vị của lần chạy notebook trên CPU**
 
 | Số dòng | Pandas (ms) | Spark (ms) | Spark / Pandas |
 | --- | --- | --- | --- |
-| 8.760 | 0,97 | 258,35 | 265,05 |
-| 438.000 | 17,55 | 224,56 | 12,79 |
-| 876.000 | 30,94 | 254,62 | 8,23 |
-| 2.190.000 | 83,16 | 484,35 | 5,82 |
-| 4.380.000 | 92,76 | 363,38 | 3,92 |
-| 8.760.000 | 184,26 | 932,09 | 5,06 |
-| 21.900.000 | 458,83 | 1.163,52 | 2,54 |
-| 43.800.000 | 972,86 | 2.047,64 | 2,10 |
-| 65.700.000 | 1.428,29 | 3.032,65 | 2,12 |
-| 87.600.000 | 1.885,14 | 3.996,94 | 2,12 |
+| 8.760 | 0,44 | 209,78 | 481,95 |
+| 438.000 | 8,42 | 187,20 | 22,24 |
+| 876.000 | 10,89 | 180,92 | 16,62 |
+| 2.190.000 | 28,11 | 190,47 | 6,78 |
+| 4.380.000 | 64,15 | 218,36 | 3,40 |
+| 8.760.000 | 115,21 | 341,51 | 2,96 |
+| 21.900.000 | 260,91 | 730,50 | 2,80 |
+| 43.800.000 | 577,09 | 1.548,67 | 2,68 |
+| 65.700.000 | 1.051,80 | 2.120,21 | 2,02 |
+| 87.600.000 | 1.245,29 | 3.129,01 | 2,51 |
 
 *Thời gian chỉ tính bước tổng hợp. Spark 4.0.5, Pandas 2.2.3. Tỉ số được tính trước khi làm tròn.* · [Mở ô Colab](https://colab.research.google.com/drive/1Oen9rVpU_5zpIxodlHlfYXtl5-mUY0cj#scrollTo=01f49f43)
 
 ##### Đọc kết quả tại hai đầu của thí nghiệm
 
-Ở quy mô gốc, Pandas cần 0,97 ms, Spark cần 258,35 ms. Chi phí khởi chạy và điều phối tác vụ của Spark có thể chiếm phần đáng kể khi phép tính quá nhỏ. Ở quy mô lớn nhất, 8.760 dòng gốc được lặp 10.000 lần. Cả hai công cụ vẫn trả về 24 nhóm giờ, dù số dòng đầu vào đã tăng lên 87,6 triệu.
+Ở mức 8.760 dòng, Pandas cần 0,44 ms, Spark cần 209,78 ms. Ở mức lớn nhất, nhóm lặp 8.760 dòng gốc 10.000 lần. Phép tính vẫn trả về 24 nhóm giờ ở cả hai quy mô.
 
-Tỉ số ở cột cuối là thời gian Spark chia cho thời gian Pandas. Số 2,12 ở dòng cuối có nghĩa là trong lần đo này Spark tốn khoảng 2,12 lần thời gian của Pandas. Thí nghiệm loại bước tạo bản sao và nạp cache ra khỏi phần đo, vì vậy không nên lấy con số đó làm thời gian chạy toàn bộ notebook.
+Tỉ số ở cột cuối bằng thời gian Spark chia cho thời gian Pandas. Tại 87,6 triệu dòng, Spark mất 2,51 lần thời gian của Pandas. Các số đo chỉ tính bước tổng hợp sau khi đã nạp dữ liệu.
 
-Trong điều kiện đã đo, Pandas hoàn thành nhanh hơn ở cả 10 mức. Với 87,6 triệu dòng, thời gian tương ứng khoảng 1,89 và 4,00 giây. Nhân bản giúp thử tải nhưng không bổ sung quan sát thuê xe mới. Kết quả này chỉ áp dụng cho phép tổng hợp và cấu hình máy đã thử.
+Pandas nhanh hơn ở cả 10 quy mô của lần chạy này. Tại 87,6 triệu dòng, Pandas mất 1,25 giây và Spark mất 3,13 giây. Dữ liệu nhân bản chỉ dùng để thử tải. Kết quả phụ thuộc vào cấu hình máy.
 
 <a name="s23"></a>
 
@@ -321,7 +321,7 @@ Trong điều kiện đã đo, Pandas hoàn thành nhanh hơn ở cả 10 mức.
 
 #### 2.3.1. Thiết lập mốc và cây hồi quy
 
-Người 3 dùng cùng một bảng giờ hợp lệ cho hai cách dự báo. Mốc lấy trực tiếp giá trị lag_24. Với cây, VectorAssembler ghép bốn cột đã chọn theo thứ tự cố định rồi chuyển vector cho DecisionTreeRegressor. Cây dùng maxDepth = 6, minInstancesPerNode = 20 và seed = 42. Các tham số này được ấn định trước các kỳ chấm.
+Người 3 dùng cùng một bảng giờ hợp lệ cho hai cách dự báo. Mốc lấy trực tiếp giá trị lag_24. Với cây, VectorAssembler ghép bốn cột đã chọn theo thứ tự cố định rồi chuyển vector cho DecisionTreeRegressor. Cây dùng maxDepth = 6, minInstancesPerNode = 20 và seed = 42. Nhóm giữ cấu hình này cho cả bốn kỳ đánh giá.
 
 **Bốn đầu vào** (giờ, cờ cuối tuần, cờ ngày lễ, lượt thuê giờ trước) → **VectorAssembler** (ghép thành vector) → **Cây hồi quy** (dự báo số lượt).
 
@@ -343,6 +343,18 @@ Mốc dùng 901 lượt đã ghi lúc 0h ngày 31/07, vì vậy trả về 901 n
 Giờ cần đoán về sau ghi nhận 875 lượt. Con số này được giữ ở cột actual để đánh giá. Cả 901 của mốc và bốn giá trị của cây đều lấy được trước khi biết 875. Trang kế tiếp theo đúng bộ bốn giá trị này qua cây đã học để giải thích kết quả.
 
 <a name="treepath"></a>
+
+**Đối chiếu mô hình trên 744 giờ mở cửa tháng 8**
+
+| Phương pháp | MAE (lượt/giờ) | RMSE (lượt/giờ) |
+|---|---:|---:|
+| Cùng giờ hôm trước | 260,75 | 424,63 |
+| Cây sâu 4 | 193,54 | 294,82 |
+| Cây sâu 6 (dùng trong bài) | 139,54 | 214,77 |
+| Cây sâu 8 | 116,46 | 177,45 |
+| Random Forest (20 cây, sâu 6) | 133,54 | 205,24 |
+
+Tháng 8, cây sâu 8 có MAE thấp nhất (116,46 lượt/giờ). Nhóm dùng cây sâu 6 (139,54 lượt/giờ) để dễ theo dõi các nhánh và giải thích dự báo. Tháng 11 dành cho lần kiểm tra cuối. [Bảng kết quả](ket_qua/so_sanh_mo_hinh_p3.csv)
 
 #### 2.3.2. Theo một dự báo qua các nhánh của cây
 
@@ -386,6 +398,10 @@ Hàm forecast(start, end) huấn luyện bằng những dòng có timestamp trư
 *Trích năm dòng đầu của bảng august. Dự báo cây được làm tròn đến một chữ số thập phân.* · [Mở ô Colab](https://colab.research.google.com/drive/1Oen9rVpU_5zpIxodlHlfYXtl5-mUY0cj#scrollTo=0cc2c5ef)
 
 Ở 0h, thực tế là 875 lượt. Mốc dự báo 901 nên thừa 26 lượt. Cây dự báo khoảng 810,6 nên thiếu khoảng 64,4 lượt. Ở riêng giờ này mốc gần thực tế hơn. Ở 1h, số 875 vừa quan sát lúc 0h trở thành lag_1. Mốc lấy 695 lượt từ 1h hôm trước, còn cây dùng đầu vào mới để trả 691,9 lượt. Nhóm cập nhật thông tin đầu vào mỗi giờ, còn mô hình học từ 5.783 giờ vẫn giữ cố định suốt tháng 8.
+
+![Mức độ quan trọng của bốn đầu vào trong cây học trước tháng 8](ket_qua/do_quan_trong_dac_trung.png)
+
+*Độ quan trọng của từng đầu vào trong cây học trước tháng 8. Thanh dài hơn cho biết cột giúp cây giảm sai số nhiều hơn khi chia nhánh.* · [Mở ô Colab](https://colab.research.google.com/drive/1Oen9rVpU_5zpIxodlHlfYXtl5-mUY0cj#scrollTo=0cc2c5ef)
 
 <a name="s24"></a>
 
@@ -487,7 +503,7 @@ Người 4 gom sai số của cây trong tháng 11 theo 24 khung giờ. MAE đư
 
 19h đứng đầu với MAE 327,9 lượt/giờ và bias +325,9. Ở 18h, MAE cũng cao (319,4) nhưng bias âm (−141,5). Hai giờ liền nhau đều khó dự báo, song ở 18h cây thường ước lượng thấp còn ở 19h thường ước lượng cao. Vì vậy, chỉ nhìn vào MAE chung của tháng sẽ bỏ qua hướng lệch trái ngược này.
 
-Các bảng kết quả trong notebook có thể đối chiếu qua ba tệp trong thư mục ket_qua. Tệp hieu_nang.csv lưu thời gian xử lý, danh_gia.csv lưu các chỉ số và du_bao_thang_11.csv lưu từng dự báo kèm số lượt thực tế.
+Thư mục ket_qua chứa bảng sai số (danh_gia.csv), dự báo tháng 11 (du_bao_thang_11.csv), thời gian xử lý (hieu_nang.csv), bảng so sánh tháng 8 (so_sanh_mo_hinh_p3.csv) và hình độ quan trọng của bốn đầu vào.
 
 <a name="case"></a>
 

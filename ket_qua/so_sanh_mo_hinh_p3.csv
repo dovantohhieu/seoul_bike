@@ -1,0 +1,6 @@
+Mô hình thử nghiệm (Tháng 8),MAE,RMSE
+Mốc cùng giờ hôm trước (Baseline),260.75,424.62987994986474
+Decision Tree (maxDepth=4),193.54367836932437,294.82248618924496
+Decision Tree (maxDepth=6),139.54380379342336,214.77268140112568
+Decision Tree (maxDepth=8),116.46067655437739,177.44675177431824
+"Random Forest (20 cây, maxDepth=6)",133.53925717918426,205.23571718918558

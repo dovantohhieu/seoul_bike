@@ -19,15 +19,17 @@
 
 1. Mở [Colab chung của nhóm](https://colab.research.google.com/drive/1Oen9rVpU_5zpIxodlHlfYXtl5-mUY0cj) và chọn môi trường **CPU**. Có thể xem ngay các bảng và biểu đồ đã lưu.
 2. Để chạy lại, chọn **Thời gian chạy → Chạy tất cả**. Notebook tự tải CSV từ UCI khi chưa có dữ liệu gốc. Ô đo hiệu năng ở mục 2.3 tạo tối đa 87,6 triệu dòng thử tải và cần nhiều bộ nhớ nhất.
-3. Mở mục **4.1** để xem bảng sai số theo tháng hoặc mục **4.2** để xem biểu đồ thực tế và dự báo trong tuần cuối tháng 11. Sau khi chạy, thư mục `ket_qua/` của phiên Colab chứa `danh_gia.csv` (điểm bốn kỳ), `du_bao_thang_11.csv` (648 dự báo theo giờ) và `hieu_nang.csv` (thời gian xử lý).
+3. Mở mục **4.1** để xem bảng sai số theo tháng hoặc mục **4.2** để xem biểu đồ thực tế và dự báo trong tuần cuối tháng 11. Sau khi chạy, thư mục `ket_qua/` của phiên Colab chứa `danh_gia.csv` (điểm bốn kỳ), `du_bao_thang_11.csv` (648 dự báo theo giờ), `hieu_nang.csv` (thời gian xử lý) và [so_sanh_mo_hinh_p3.csv](ket_qua/so_sanh_mo_hinh_p3.csv) (so sánh mô hình tháng 8).
 
-**Phiên bản dữ liệu kết quả.** Báo cáo, slide và các số dưới đây dùng **Colab chung**. [Notebook lưu trong kho](Seoul_Bike.ipynb) và [các CSV kết quả lưu trong kho](ket_qua/) thuộc lần chạy trước, khi cây dùng 5 đặc trưng. Để tái hiện kết quả của bản nộp, dùng liên kết Colab ở trên.
+[Notebook trên GitHub](Seoul_Bike.ipynb) lưu các bảng và biểu đồ của cùng lần chạy với Colab chung. [Thư mục kết quả](ket_qua/) có các CSV để đối chiếu và [biểu đồ bốn đầu vào của cây](ket_qua/do_quan_trong_dac_trung.png).
 
 ## Dữ liệu và mô hình
 
 - **Dữ liệu** gồm 8.760 giờ từ 01/12/2017 đến 30/11/2018. Bảng gốc có 14 cột, bảng sạch có 15 cột. Nhóm giữ cả 295 giờ đóng cửa để tính đúng độ trễ theo đồng hồ. [CSV gốc](data/raw/SeoulBikeData.csv) · [CSV sạch](data/clean/seoul_bike_hourly.csv)
 - **Đầu vào của cây** gồm giờ trong ngày (`hour`), cờ cuối tuần (`weekend`), cờ ngày lễ (`is_holiday`) và số lượt giờ trước (`lag_1`). Trong 8.465 giờ mở cửa, có 8.464 giờ đủ bốn đầu vào.
 - **Hai cách dự báo** gồm mốc lấy số lượt cùng giờ hôm trước (`lag_24`) và cây hồi quy Spark ML. Cây có độ sâu tối đa 6, mỗi nút con có ít nhất 20 mẫu, seed 42. Bốn cột cây sử dụng được xác định bởi danh sách `features` ở mục 2.2 của Colab.
+
+Tháng 8, cây sâu 8 có MAE thấp nhất (116,46 lượt/giờ). Nhóm dùng cây sâu 6 (139,54 lượt/giờ) để dễ theo dõi các nhánh và giải thích dự báo. Tháng 11 dành cho lần kiểm tra cuối.
 
 ## Kết quả chính
 
@@ -40,7 +42,7 @@ Nhóm lần lượt kiểm định trên tháng 8, 9 và 10/2018. Ở lần ki�
 
 Cây giảm **48,8% MAE** so với mốc hôm trước. Trong tháng 11, **19h** là khung giờ có MAE cao nhất của cây, khoảng 327,9 lượt/giờ.
 
-Ở thí nghiệm hiệu năng, hai công cụ cùng tính lượt thuê trung bình theo 24 giờ trong ngày. Nhóm đo ở **10 quy mô**, chạy làm nóng một lần rồi lấy trung vị của **5 lần đo**. Tại mức 87,6 triệu dòng nhân bản, lần chạy lưu trong Colab ghi nhận **1,89 giây với Pandas** và **4,00 giây với Spark** trên một máy dùng hai luồng Spark. Thời gian thay đổi theo môi trường chạy.
+Ở thí nghiệm hiệu năng, hai công cụ cùng tính lượt thuê trung bình theo 24 giờ trong ngày. Nhóm đo ở **10 quy mô**, chạy làm nóng một lần rồi lấy trung vị của **5 lần đo**. Tại mức 87,6 triệu dòng nhân bản, lần chạy notebook trên CPU ghi nhận **1,25 giây với Pandas** và **3,13 giây với Spark** trên một máy dùng hai luồng Spark. Thời gian thay đổi theo môi trường chạy.
 
 ## Nguồn
 
