@@ -1,21 +1,21 @@
-# Seoul Bike · Dự báo nhu cầu thuê xe đạp công cộng theo giờ
+# Dự báo nhu cầu thuê xe đạp công cộng
 
-Đề tài 4 của học phần **Phân tích dữ liệu lớn**. Khi một giờ vừa kết thúc, nhóm dùng số lượt thuê vừa ghi nhận và thông tin lịch để dự báo tổng lượt thuê của toàn Seoul trong giờ mở cửa kế tiếp.
+Đề tài số 4 của học phần **Phân tích dữ liệu lớn**, lớp **20261IT6077002**. Giảng viên hướng dẫn **ThS. Đỗ Mạnh Quang**. Khi một giờ vừa kết thúc, nhóm dùng số lượt thuê vừa ghi nhận và thông tin lịch để dự báo tổng lượt thuê của toàn Seoul trong giờ mở cửa kế tiếp.
 
-**Bản dùng để nộp và thuyết trình** · [Colab chung của nhóm](https://colab.research.google.com/drive/1Oen9rVpU_5zpIxodlHlfYXtl5-mUY0cj) · [Đọc báo cáo trên GitHub](Bao_cao_Seoul_Bike.md) · [Tải báo cáo PDF (20 trang)](https://raw.githubusercontent.com/dovantohhieu/seoul_bike/main/Bao_cao_Seoul_Bike.pdf) · [PowerPoint (18 slide)](Slide_Seoul_Bike.pptx)
+**Bản dùng để nộp và thuyết trình** · [Colab chung của nhóm](https://colab.research.google.com/drive/1Oen9rVpU_5zpIxodlHlfYXtl5-mUY0cj) · [Đọc báo cáo trên GitHub](Bao_cao_Seoul_Bike.md) · [Tải báo cáo PDF (22 trang)](https://raw.githubusercontent.com/dovantohhieu/seoul_bike/main/Bao_cao_Seoul_Bike.pdf) · [PowerPoint (18 slide)](Slide_Seoul_Bike.pptx)
 
 ## Đọc báo cáo và tìm phần của từng người
 
-PDF có 20 trang tính cả bìa. Mục lục mang số in **1** và nằm ở trang thứ **2** của tệp. Theo số in ở chân trang, **Mở đầu** ở trang 2, **Chương 1** ở trang 3–5, **Chương 2** ở trang 6–18, **Kết luận và tài liệu tham khảo** ở trang 19.
+PDF có **22 trang** tính cả bìa. Mục lục, danh mục hình ảnh và danh mục bảng biểu ở trang 2–4 của tệp (số in i–iii). Mở đầu ở trang 5 (số in 1), Chương 1 ở trang 6–8 (số in 2–4), Chương 2 ở trang 9–21 (số in 5–17). Kết luận và tài liệu tham khảo ở trang 22 (số in 18).
 
 | Thành viên | Phần trong báo cáo | Mục Colab | Trang in | Trang trong tệp PDF | Slide |
 |---|---|---|---:|---:|---:|
-| 1. Đỗ Văn Tô Hiệu | [2.1. Thu thập và làm sạch dữ liệu](Bao_cao_Seoul_Bike.md#s21) | 1.1–1.3 | 6–8 | 7–9 | 3–4 |
-| 2. Nguyễn Anh Tú | [2.2. Khảo sát, tạo đặc trưng và đo hiệu năng](Bao_cao_Seoul_Bike.md#s22) | 2.1–2.3 | 8–12 | 9–13 | 5–9 |
-| 3. Nguyễn Lâm Kha | [2.3. Xây dựng mốc cùng giờ hôm trước và cây hồi quy](Bao_cao_Seoul_Bike.md#s23) | 3.1–3.2 | 12–14 | 13–15 | 10–13 |
-| 4. Hồ Huy Tiến | [2.4. Kiểm định theo thời gian và đánh giá dự báo](Bao_cao_Seoul_Bike.md#s24) | 4.1–4.2 | 14–18 | 15–19 | 14–18 |
+| 1. Đỗ Văn Tô Hiệu | [2.1. Thu thập và làm sạch dữ liệu](Bao_cao_Seoul_Bike.md#s21) | 1.1–1.3 | 5–7 | 9–11 | 3–4 |
+| 2. Nguyễn Anh Tú | [2.2. Khảo sát, tạo đặc trưng và đo hiệu năng](Bao_cao_Seoul_Bike.md#s22) | 2.1–2.3 | 7–11 | 11–15 | 5–9 |
+| 3. Nguyễn Lâm Kha | [2.3. Xây dựng mốc cùng giờ hôm trước và cây hồi quy](Bao_cao_Seoul_Bike.md#s23) | 3.1–3.2 | 11–13 | 15–17 | 10–13 |
+| 4. Hồ Huy Tiến | [2.4. Kiểm định theo thời gian và đánh giá dự báo](Bao_cao_Seoul_Bike.md#s24) | 4.1–4.2 | 13–17 | 17–21 | 14–18 |
 
-Trang in 8, 12 và 14 là các trang chuyển tiếp, mỗi trang có nội dung của hai phần liền nhau.
+Các trang 11, 15 và 17 trong tệp PDF là trang chuyển tiếp giữa hai phần.
 
 ## Chạy trên Colab
 
@@ -23,7 +23,7 @@ Trang in 8, 12 và 14 là các trang chuyển tiếp, mỗi trang có nội dung
 2. Để chạy lại, chọn **Thời gian chạy → Chạy tất cả**. Notebook tự tải CSV từ UCI khi chưa có dữ liệu gốc. Ô đo hiệu năng ở mục 2.3 tạo tối đa 87,6 triệu dòng thử tải và cần nhiều bộ nhớ nhất.
 3. Mở mục **4.1** để xem bảng sai số theo tháng hoặc mục **4.2** để xem biểu đồ thực tế và dự báo trong tuần cuối tháng 11. Sau khi chạy, thư mục `ket_qua/` của phiên Colab chứa `danh_gia.csv` (điểm bốn kỳ), `du_bao_thang_11.csv` (648 dự báo theo giờ), `hieu_nang.csv` (thời gian xử lý) và [so_sanh_mo_hinh_p3.csv](ket_qua/so_sanh_mo_hinh_p3.csv) (so sánh mô hình tháng 8).
 
-[Notebook trên GitHub](Seoul_Bike.ipynb) lưu các bảng và biểu đồ của cùng lần chạy với Colab chung. [Thư mục kết quả](ket_qua/) có các CSV để đối chiếu và [biểu đồ bốn đầu vào của cây](ket_qua/do_quan_trong_dac_trung.png).
+[Mở bản nộp bằng Colab](https://colab.research.google.com/github/dovantohhieu/seoul_bike/blob/main/Seoul_Bike.ipynb) để xem các bảng và biểu đồ đã lưu trong [notebook trên GitHub](Seoul_Bike.ipynb). Báo cáo và slide dùng số đo trong [hieu_nang.csv](ket_qua/hieu_nang.csv). Chạy lại ô 2.3 trên Colab chung có thể cho thời gian khác. [Thư mục kết quả](ket_qua/) có các CSV để đối chiếu và [biểu đồ bốn đầu vào của cây](ket_qua/do_quan_trong_dac_trung.png).
 
 ## Dữ liệu và mô hình
 
