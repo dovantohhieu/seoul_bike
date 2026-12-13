@@ -184,8 +184,6 @@ Các cột gồm ngày và giờ, số lượt thuê, tám thông số thời ti
 
 Dòng đầu cho biết hệ thống ghi nhận 254 lượt trong giờ bắt đầu lúc 0h ngày 01/12/2017. Giá trị Yes cho biết hệ thống phục vụ trong giờ đó. Sang dòng thứ hai, ngày vẫn giữ nguyên, giờ chuyển sang 1h, số lượt giảm còn 204. Đây là hai lần quan sát riêng của toàn thành phố. Cột Hour chỉ có 24 giá trị trong khi chuỗi có hàng nghìn dòng, vì vậy muốn xác định duy nhất một quan sát phải ghép cả ngày lẫn giờ.
 
-Tệp tải về được lưu tại data/raw/SeoulBikeData.csv. Khi đọc, nhóm chỉ định bảng mã Latin-1 để các tên cột chứa ký hiệu nhiệt độ được giải mã đúng. Bản gốc dùng làm điểm đối chiếu khi kiểm tra tên cột, kiểu dữ liệu và số dòng sau chuyển đổi.
-
 <a name="audit"></a>
 
 #### 2.1.2. Chuẩn hóa và đối chiếu lịch giờ
@@ -239,8 +237,6 @@ Trong cả năm có 295 giờ đóng và 8.465 giờ mở. Bảng kiểm xác nh
 | 02:00 | 173 | −6,0 | 39 | 1 |
 
 *Bảng trích một số cột để đọc trên giấy. Bảng đầy đủ trong Colab gồm cả các cột thời tiết.* · [Mở ô Colab](https://colab.research.google.com/drive/1Oen9rVpU_5zpIxodlHlfYXtl5-mUY0cj#scrollTo=bang-sach-15-cot)
-
-Người 1 bàn giao tệp data/clean/seoul_bike_hourly.csv gồm 8.760 dòng và 15 cột. Mã đọc lại timestamp dưới dạng ngày giờ rồi kiểm tra các giá trị đọc lại khớp với bảng trong bộ nhớ. Người 2 có thể mở CSV hoặc sử dụng trực tiếp biến bike. Cột is_functioning tiếp tục đi cùng các mốc giờ cho đến khi tính xong độ trễ.
 
 <a name="s22"></a>
 
